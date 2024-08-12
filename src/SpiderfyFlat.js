@@ -35,6 +35,7 @@ class SpiderfyFlat extends Spiderfy {
   _drawFeaturesOnMap(points, spiderLegs, layerId, coordinates) {
     const { layout, paint } = this.clickedParentClusterStyle;
     const { spiderLegsAreHidden, spiderLeavesLayout, spiderLeavesPaint } = this.options;
+    const layerType = this.map.getLayer(layerId).type;
 
     points.forEach((point, index) => {
       const feature = {
@@ -83,7 +84,7 @@ class SpiderfyFlat extends Spiderfy {
         },
         paint: {
           ...(spiderLeavesPaint),
-          ...(!spiderLeavesPaint ? paint : {}),
+          ...(!spiderLeavesPaint && layerType === 'symbol' ? paint : {}),
           ...(!spiderLeavesPaint && !spiderLeavesLayout && paint['icon-color'] 
             ? { 'icon-color': paint['icon-color'].toString() } : {})
         },

@@ -24,8 +24,8 @@ class Spiderfy {
 
   applyTo(layerId) {
     const layer = this.map.getLayer(layerId);
-    if (layer.type !== 'symbol') {
-      console.error(`map-gl-js-spiderfy found '${layer.type}' as layer type but only 'symbol' is supported`);
+    if (layer.type !== 'symbol' && !this.options.spiderLeavesLayout) {
+      console.error(`map-gl-js-spiderfy found '${layer.type}' as the cluster layer type. If the layer type is not 'symbol', the 'spiderLeavesLayout' option must be specified to define the spiderfied leaves symbols.`);
       return;
     }
     const source = this.map.getSource(layer.source);

@@ -56,6 +56,7 @@ class Spiderfy3D extends Spiderfy {
       spiderLegsWidth, spiderLegsColor, spiderLegsAreHidden, spiderLeavesLayout, spiderLeavesPaint,
     } = this.options;
     const { layout, paint } = this.clickedParentClusterStyle;
+    const layerType = this.map.getLayer(layerId).type;
 
     if (!spiderLegsAreHidden) {
       spiderLegs.forEach((spiderLeg, index) => {
@@ -90,7 +91,7 @@ class Spiderfy3D extends Spiderfy {
         },
         paint: {
           ...(spiderLeavesPaint),
-          ...(!spiderLeavesPaint ? paint : {}),
+          ...(!spiderLeavesPaint && layerType === 'symbol' ? paint : {}),
           ...(!spiderLeavesPaint && paint['icon-color'] 
             ? { 'icon-color': paint['icon-color'].toString() } : {})
         },

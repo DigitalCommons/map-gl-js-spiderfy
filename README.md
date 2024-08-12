@@ -90,7 +90,7 @@ new Spiderfy(map, options)
   
   - **`spiderLegsColor`** - the color of the spider legs [string] [default: 1]
   
-  - **`spiderLeavesLayout`** - your own style layout attributes ('icon-offset' can't be used) [object] [default: cluster layout]
+  - **`spiderLeavesLayout`** - your own style layout attributes ('icon-offset' can't be used, and this option is required if clusters are not a symbol layer) [object] [default: cluster layout]
   
   - **`spiderLeavesPaint`** - your own style paint attributes [object] [default: cluster paint]
   
