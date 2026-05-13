@@ -56,9 +56,9 @@ new Spiderfy(map, options)
 - **`map`** - reference to a maplibre-gl or mapbox-gl instance [object]
 
 - **`options`**
-  - **`onLeafClick`** - allows to put an action on the clicked leaf [function (feature, event)]
+  - **`onLeafClick`** - allows to put an action on the clicked leaf [function (feature, event, iconOffset)]
 
-  - **`onLeafHover`** - allows to put an action on the hovered leaf [function (feature, event)]
+  - **`onLeafHover`** - allows to put an action on the hovered leaf [function (feature, event, iconOffset)]
 
   - **`minZoomLevel`** - allows spiderfication starting from this zoom level [number] [default: 0]
 
@@ -90,7 +90,7 @@ new Spiderfy(map, options)
   
   - **`spiderLegsColor`** - the color of the spider legs [string] [default: 1]
   
-  - **`spiderLeavesLayout`** - your own style layout attributes ('icon-offset' can't be used) [object] [default: cluster layout]
+  - **`spiderLeavesLayout`** - your own style layout attributes ('icon-offset' can't be used, and this option is required if clusters are not a symbol layer) [object] [default: cluster layout]
   
   - **`spiderLeavesPaint`** - your own style paint attributes [object] [default: cluster paint]
   

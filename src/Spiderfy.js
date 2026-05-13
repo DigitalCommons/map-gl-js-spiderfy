@@ -24,8 +24,8 @@ class Spiderfy {
 
   applyTo(layerId) {
     const layer = this.map.getLayer(layerId);
-    if (layer.type !== 'symbol') {
-      console.error(`map-gl-js-spiderfy found '${layer.type}' as layer type but only 'symbol' is supported`);
+    if (layer.type !== 'symbol' && !this.options.spiderLeavesLayout) {
+      console.error(`map-gl-js-spiderfy found '${layer.type}' as the cluster layer type. If the layer type is not 'symbol', the 'spiderLeavesLayout' option must be specified to define the spiderfied leaves symbols.`);
       return;
     }
     const source = this.map.getSource(layer.source);
@@ -48,7 +48,7 @@ class Spiderfy {
         const leaf = features.find(f => f.layer.id.includes(`${layerId}-spiderfy-leaf`));
         if (leaf) {
           const feature = this.spiderifiedCluster?.leaves[leaf.layer.id.split('-spiderfy-leaf')[1]];
-          if (this.options.onLeafClick) this.options.onLeafClick(feature, e);
+          if (this.options.onLeafClick) this.options.onLeafClick(feature, e, leaf.layer.layout['icon-offset']);
           if (closeOnLeafClick) this._clearSpiderifiedCluster();
           return;
         }
@@ -93,9 +93,9 @@ class Spiderfy {
           if (leaf?.source !== this.lastHoveredLeaf?.source) {
             if (leaf) {
               const feature = this.spiderifiedCluster?.leaves[leaf.layer.id.split('-spiderfy-leaf')[1]];
-              this.options.onLeafHover(feature, e);
+              this.options.onLeafHover(feature, e, leaf.layer.layout['icon-offset']);
             } else {
-              this.options.onLeafHover(null, e);
+              this.options.onLeafHover(null, e, undefined);
             }
           }
           this.lastHoveredLeaf = leaf;
